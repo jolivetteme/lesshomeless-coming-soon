@@ -28,9 +28,12 @@
         <div class="signup-wrap">
           <h2>Be the first to know.</h2>
           <p>Get an email when LessHomeless is ready.</p>
-          <form class="signup-form" id="signupForm">
+          <form class="signup-form" id="signupForm" novalidate>
+            <label class="visually-hidden" aria-hidden="true" for="website">Leave this field empty</label>
+            <input class="signup-honeypot" id="website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input id="submittedAt" name="submittedAt" type="hidden" value="">
             <label class="visually-hidden" for="email">Email address</label>
-            <input id="email" name="email" type="email" placeholder="Enter your email address" autocomplete="email" required>
+            <input id="email" name="email" type="email" placeholder="Enter your email address" autocomplete="email" maxlength="254" required>
             <button type="submit">Notify me <span aria-hidden="true">→</span></button>
           </form>
           <p class="form-note" id="formMessage" role="status">No spam. Just a launch update.</p>
