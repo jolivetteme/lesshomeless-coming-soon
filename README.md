@@ -17,15 +17,16 @@ The Function rejects cross-origin browser submissions, malformed or oversized pa
 ## Cloudflare Pages setup
 
 1. In Cloudflare, open **Workers & Pages** and select the existing Pages project connected to this repository. Confirm the project deploys this repository's root as a plain static site (no framework preset or build command; the project root is the build output directory).
-2. Create a D1 database named `lesshomeless-signups` in the same Cloudflare account.
-3. Apply the schema once from this repository root:
+2. Create two D1 databases in the same Cloudflare account: `lesshomeless-signups` for production and `lesshomeless-signups-preview` for preview deployments. Keeping the preview database separate prevents test submissions from entering the production list.
+3. Apply the schema to both databases from this repository root:
    ```sh
    npx wrangler d1 execute lesshomeless-signups --remote --file=./migrations/0001_create_signups.sql
+   npx wrangler d1 execute lesshomeless-signups-preview --remote --file=./migrations/0001_create_signups.sql
    ```
-4. In the Pages project, open **Settings → Bindings → Add → D1 database**. Set the variable name to exactly `SIGNUPS`, choose `lesshomeless-signups`, and save. Configure it for both production and preview if you plan to test preview deployments. Redeploy after adding or changing a binding.
-5. Push/merge the code to the production branch and wait for the Pages deployment to complete. Do not announce that signups are being saved until the production check below succeeds.
+4. In the Pages project, open **Settings → Bindings → Add → D1 database**. For the **Production** environment, bind the variable name `SIGNUPS` to `lesshomeless-signups`. Select the **Preview** environment and bind the same variable name `SIGNUPS` to `lesshomeless-signups-preview`. Save and redeploy after adding or changing either binding.
+5. Push/merge the code to the production branch and wait for the Pages deployment to complete. Do not announce that production signups are being saved until the production check below succeeds.
 
-No D1 database ID is committed here. The binding is selected in the Cloudflare dashboard, and the migration contains only the table schema. The current signup feature does not require email-provider credentials.
+No D1 database IDs or credentials are committed here. The bindings are selected in the Cloudflare dashboard, and the migration contains only the table schema. The current signup feature does not require email-provider credentials.
 
 ## Local development and testing
 
